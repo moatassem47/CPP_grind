@@ -11,22 +11,24 @@ double daily_rate(double hourly_rate)
 // apply_discount calculates the price after a discount
 double apply_discount(double before_discount, double discount)
 {
-   return price;
+    double disc = 100 - discount;
+    double price = before_discount * (disc / 100);
+    return price;
 }
 
 // monthly_rate calculates the monthly rate, given an hourly rate and a discount
 // The returned monthly rate is rounded up to the nearest integer.
 double monthly_rate(double hourly_rate, double discount)
 {
-    double daily = 8*hourly_rate;
+    double daily = 8 * hourly_rate;
     double month = 22 * daily;
     if (discount != 0)
     {
-        double disc = 100 - discount; // calc the discount 
+        double disc = 100 - discount; // calc the discount
 
-        double hourlyAfter = hourly_rate*(disc/100); 
-        double daily = 8*hourlyAfter;
-        double month = 22*daily;
+        double hourlyAfter = hourly_rate * (disc / 100);
+        double daily = 8 * hourlyAfter;
+        double month = 22 * daily;
         month = ceil(month);
         return month;
     };
@@ -43,6 +45,6 @@ int days_in_budget(int budget, double hourly_rate, double discount)
 {
     double daily = hourly_rate * 8;
     double daily_disc = apply_discount(daily, discount);
-    double days = budget/daily_disc;
+    double days = budget / daily_disc;
     return days;
 }
